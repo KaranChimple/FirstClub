@@ -15,9 +15,6 @@ export const styles = StyleSheet.create({
         marginRight: 8,
         position: 'relative',
     },
-    activeTab: {
-        // Active styling handled by indicator
-    },
     tabText: {
         fontSize: 14,
         color: '#666',

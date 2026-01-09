@@ -11,14 +11,14 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
     setSelectedSuperCategory: (superCategory) =>
         set({
             selectedSuperCategory: superCategory,
-            selectedCategory: null, // Will be set by CategoryListingScreen when categories load
+            selectedCategory: null,
             selectedSubcategory: null,
         }),
 
     setSelectedCategory: (category) =>
         set({
             selectedCategory: category,
-            selectedSubcategory: null, // Will be set when subcategories load
+            selectedSubcategory: null,
         }),
 
     setSelectedSubcategory: (subcategory) =>

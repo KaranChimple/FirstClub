@@ -1,4 +1,4 @@
-// Super Category Types
+
 export interface SuperCategory {
     categoryType: string;
     ctaId: string;
@@ -9,7 +9,7 @@ export interface SuperCategory {
     widgetType: string;
 }
 
-// Category Types
+
 export interface Category {
     categoryType: string;
     ctaId: string;
@@ -22,14 +22,14 @@ export interface Category {
     widgetType: string;
 }
 
-// Subcategory Types
+
 export interface Subcategory {
     id: string;
     imageUrl: string;
     displayText: string;
 }
 
-// Product Types
+
 export interface ProductPrice {
     mrp: number;
     oneTimePrice: {
@@ -83,13 +83,13 @@ export interface ProductListing {
     vertical: string;
 }
 
-// Cart Types
+
 export interface CartItem {
     product: ProductListing;
     quantity: number;
 }
 
-// Store State Types
+
 export interface CategoryState {
     selectedSuperCategory: SuperCategory | null;
     selectedCategory: Category | null;
@@ -111,7 +111,7 @@ export interface CategoryState {
     getCartItemCount: () => number;
 }
 
-// Component Data Types
+
 export interface CategoryComponentData {
     componentData: Category[];
     data: {

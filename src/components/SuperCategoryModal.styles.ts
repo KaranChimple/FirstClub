@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
         fontSize: 24,
         fontWeight: '500',
         color: '#333',
-        fontFamily: 'System', // Using system font but making it larger
+        fontFamily: 'System',
     },
     closeButton: {
         padding: 4,

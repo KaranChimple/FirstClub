@@ -29,7 +29,6 @@ const CategoryListingScreen = ({
     setIsModalOpen,
   } = useCategoryStore();
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { superCategories, isLoading: loadingSuperCategories } =
     useSuperCategories();
   const { categories, isLoading: loadingCategories } = useCategories(
@@ -39,25 +38,27 @@ const CategoryListingScreen = ({
     subcategories,
     products,
     isLoading: loadingProducts,
-  } = useListings(selectedSubcategory?.id || null);
+  } = useListings({
+    selectedSuperCategoryName: selectedSuperCategory?.categoryName || null,
+    selectedCategoryName: selectedCategory?.displayName || null,
+    selectedSubcategoryId: selectedSubcategory?.id || null,
+  });
 
-  // Initialize with first super category
+
   useEffect(() => {
     if (superCategories.length > 0 && !selectedSuperCategory) {
-      setSelectedSuperCategory(superCategories[0]);
+      const fruitsAndVegetables = superCategories.find(
+        sc => sc.categoryName === 'Fruits & Vegetables'
+      );
+      setSelectedSuperCategory(fruitsAndVegetables || superCategories[0]);
     }
   }, [superCategories, selectedSuperCategory, setSelectedSuperCategory]);
 
-  // Select first category when categories change and super category changes
   useEffect(() => {
     if (categories.length > 0) {
-      // Get current selected category from store to avoid stale closure
       const currentSelectedCategory =
         useCategoryStore.getState().selectedCategory;
       const firstCategory = categories[0];
-      // Only reset if:
-      // 1. No category is selected, OR
-      // 2. Current category is not in the new categories list (super category changed)
       if (
         !currentSelectedCategory ||
         !categories.some(
@@ -70,22 +71,16 @@ const CategoryListingScreen = ({
       const currentSelectedCategory =
         useCategoryStore.getState().selectedCategory;
       if (currentSelectedCategory) {
-        // If no categories available, clear selection
         setSelectedCategory(null);
       }
     }
   }, [categories, selectedSuperCategory?.categoryId, setSelectedCategory]);
 
-  // Select first subcategory when subcategories change or category changes
   useEffect(() => {
     if (subcategories.length > 0) {
-      // Get current selected subcategory from store to avoid stale closure
       const currentSelectedSubcategory =
         useCategoryStore.getState().selectedSubcategory;
       const firstSubcategory = subcategories[0];
-      // Only select first subcategory if:
-      // 1. No subcategory is selected, OR
-      // 2. Current subcategory is not in the subcategories list (category changed)
       if (
         !currentSelectedSubcategory ||
         !subcategories.some(sub => sub.id === currentSelectedSubcategory.id)
@@ -96,7 +91,6 @@ const CategoryListingScreen = ({
       const currentSelectedSubcategory =
         useCategoryStore.getState().selectedSubcategory;
       if (currentSelectedSubcategory) {
-        // Reset subcategory if no subcategories available
         setSelectedSubcategory(null);
       }
     }

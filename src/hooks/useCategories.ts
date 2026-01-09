@@ -17,7 +17,6 @@ export const useCategories = (selectedSuperCategory: SuperCategory | null) => {
 
       const componentMap = superCategoriesData.body.pageResponseDto.componentMap;
 
-      // Find the component that matches the selected super category
       const matchingComponent = Object.values(componentMap).find((component: any) => {
         return component.data?.title === selectedSuperCategory.categoryName;
       });
@@ -30,7 +29,6 @@ export const useCategories = (selectedSuperCategory: SuperCategory | null) => {
       }
 
       setIsLoading(false);
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (err) {
       setError('Failed to load categories');
       setIsLoading(false);

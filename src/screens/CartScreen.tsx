@@ -32,21 +32,19 @@ const CartScreen = ({ onBack }: CartScreenProps) => {
     }
   };
 
-  const deliveryFee = cartTotal > 500 ? 0 : 40;
-  const platformFee = 10;
-  const grandTotal = cartTotal + deliveryFee + platformFee;
+  const deliveryFee = 0;
+  const grandTotal = cartTotal + deliveryFee;
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <StatusBar barStyle="dark-content" backgroundColor="#fff" />
       
-      {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={onBack} style={styles.backButton}>
           <ArrowLeft size={24} color="#333" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Shopping Cart</Text>
-        <View style={{ width: 32 }} /> 
+        <View style={styles.headerSpacer} /> 
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
@@ -117,11 +115,6 @@ const CartScreen = ({ onBack }: CartScreenProps) => {
                 <Text style={styles.billValue}>
                   {deliveryFee === 0 ? 'FREE' : `₹${deliveryFee}`}
                 </Text>
-              </View>
-
-              <View style={styles.billRow}>
-                <Text style={styles.billLabel}>Platform Fee</Text>
-                <Text style={styles.billValue}>₹{platformFee}</Text>
               </View>
 
               <View style={styles.divider} />

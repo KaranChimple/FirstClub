@@ -48,7 +48,7 @@ export const CategoryTabs: React.FC<CategoryTabsProps> = ({
             <TouchableOpacity
               key={category.categoryId}
               onPress={() => handleCategoryPress(category)}
-              style={[styles.tab, isSelected && styles.activeTab]}
+              style={styles.tab}
             >
               <Text
                 style={[styles.tabText, isSelected && styles.activeTabText]}

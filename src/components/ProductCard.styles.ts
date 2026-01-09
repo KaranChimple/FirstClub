@@ -110,13 +110,15 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         backgroundColor: '#E8F5E9',
         borderRadius: 6,
+        borderWidth: 1,
+        borderColor: '#1B4B33',
         overflow: 'hidden',
     },
     quantityButton: {
         padding: 8,
     },
     quantityText: {
-        paddingHorizontal: 12,
+        paddingHorizontal: 4,
         fontSize: 14,
         fontWeight: '600',
         color: '#1B4B33',

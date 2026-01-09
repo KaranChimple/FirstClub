@@ -27,6 +27,9 @@ export const styles = StyleSheet.create({
         fontWeight: '700',
         color: '#111827',
     },
+    headerSpacer: {
+        width: 32,
+    },
     scrollContent: {
         paddingBottom: 100,
     },
@@ -151,6 +154,7 @@ export const styles = StyleSheet.create({
         left: 0,
         right: 0,
         padding: 16,
+        paddingBottom: 32,
     },
     payButton: {
         backgroundColor: '#1B4B33',
