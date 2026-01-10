@@ -5,6 +5,9 @@ export const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: '#FFF9F0',
     },
+    content: {
+        flex: 1,
+    },
     header: {
         flexDirection: 'row',
         alignItems: 'center',

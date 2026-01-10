@@ -42,7 +42,7 @@ function AppContent() {
       ) : currentScreen === Screen.CART ? (
         <CartScreen onBack={navigateToHome} />
       ) : (
-        <SearchScreen onBack={navigateToHome} />
+        <SearchScreen onBack={navigateToHome} onNavigateToCart={navigateToCart} />
       )}
     </View>
   );

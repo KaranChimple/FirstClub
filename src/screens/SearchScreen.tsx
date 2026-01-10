@@ -10,17 +10,20 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ArrowLeft, Search, X } from 'lucide-react-native';
 import { useSearch } from '../hooks/useSearch';
 import { ProductCard } from '../components/ProductCard';
+import { CartBar } from '../components/CartBar';
 import { styles } from './SearchScreen.styles';
 
 interface SearchScreenProps {
   onBack: () => void;
+  onNavigateToCart: () => void;
 }
 
-export const SearchScreen: React.FC<SearchScreenProps> = ({ onBack }) => {
+export const SearchScreen: React.FC<SearchScreenProps> = ({ onBack, onNavigateToCart }) => {
   const { searchQuery, setSearchQuery, filteredProducts, clearSearch } = useSearch();
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
+      <View style={styles.content}>
       <View style={styles.header}>
         <TouchableOpacity onPress={onBack} style={styles.backButton}>
           <ArrowLeft size={24} color="#1B4B33" />
@@ -79,6 +82,9 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({ onBack }) => {
           />
         </View>
       )}
+      
+      <CartBar onViewCart={onNavigateToCart} />
+      </View>
     </SafeAreaView>
   );
 };
