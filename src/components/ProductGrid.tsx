@@ -16,7 +16,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
   if (isLoading) {
     return (
       <View style={styles.loaderContainer}>
-        <ActivityIndicator size="large" color="#8B5CF6" />
+        <ActivityIndicator size="large" color="#1B4B33" />
       </View>
     );
   }

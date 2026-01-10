@@ -4,13 +4,11 @@ import listingData from '../data/listing.json';
 
 interface UseListingsParams {
   selectedSuperCategoryName: string | null;
-  selectedCategoryName: string | null;
   selectedSubcategoryId: string | null;
 }
 
 export const useListings = ({
   selectedSuperCategoryName,
-  selectedCategoryName,
   selectedSubcategoryId,
 }: UseListingsParams) => {
   const [isLoading, setIsLoading] = useState(true);

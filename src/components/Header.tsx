@@ -9,12 +9,14 @@ interface HeaderProps {
   onBack?: () => void;
   selectedSuperCategory?: SuperCategory | null;
   onModalOpen?: () => void;
+  onSearchPress?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   onBack = () => {},
   selectedSuperCategory,
   onModalOpen,
+  onSearchPress,
 }) => {
   const toggleModal = useCategoryStore((state) => state.toggleModal);
   const handleModalOpen = onModalOpen || toggleModal;
@@ -36,7 +38,10 @@ export const Header: React.FC<HeaderProps> = ({
         </TouchableOpacity>
 
         <View style={styles.rightIcons}>
-          <TouchableOpacity style={styles.iconButton}>
+          <TouchableOpacity 
+            style={styles.iconButton}
+            onPress={onSearchPress}
+          >
             <Search size={22} color="#333" />
           </TouchableOpacity>
         </View>

@@ -3,6 +3,8 @@ import { StatusBar, StyleSheet, View, useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import CategoryListingScreen from './src/screens/CategoryListingScreen';
 import CartScreen from './src/screens/CartScreen';
+import { SearchScreen } from './src/screens/SearchScreen';
+import { Screen } from './src/constants';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -16,22 +18,31 @@ function App() {
 }
 
 function AppContent() {
-  const [currentScreen, setCurrentScreen] = useState('listing'); // 'listing' | 'cart'
+  const [currentScreen, setCurrentScreen] = useState<Screen>(Screen.LISTING);
 
   const navigateToCart = () => {
-    setCurrentScreen('cart');
+    setCurrentScreen(Screen.CART);
+  };
+
+  const navigateToSearch = () => {
+    setCurrentScreen(Screen.SEARCH);
   };
 
   const navigateToHome = () => {
-    setCurrentScreen('listing');
+    setCurrentScreen(Screen.LISTING);
   };
 
   return (
     <View style={styles.container}>
-      {currentScreen === 'listing' ? (
-        <CategoryListingScreen onNavigateToCart={navigateToCart} />
-      ) : (
+      {currentScreen === Screen.LISTING ? (
+        <CategoryListingScreen 
+          onNavigateToCart={navigateToCart}
+          onNavigateToSearch={navigateToSearch}
+        />
+      ) : currentScreen === Screen.CART ? (
         <CartScreen onBack={navigateToHome} />
+      ) : (
+        <SearchScreen onBack={navigateToHome} />
       )}
     </View>
   );

@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useCategoryStore } from '../store/useCategoryStore';
 import { useSuperCategories } from '../hooks/useSuperCategories';
 import { useCategories } from '../hooks/useCategories';
 import { useListings } from '../hooks/useListings';
+import { useCategoryInitialization } from '../hooks/useCategoryInitialization';
 import { Header } from '../components/Header';
 import { CategoryTabs } from '../components/CategoryTabs';
 import { SubcategoryPills } from '../components/SubCategoryPills';
@@ -15,8 +15,10 @@ import { styles } from './CategoryListingScreen.styles';
 
 const CategoryListingScreen = ({
   onNavigateToCart,
+  onNavigateToSearch,
 }: {
   onNavigateToCart: () => void;
+  onNavigateToSearch: () => void;
 }) => {
   const {
     selectedSuperCategory,
@@ -40,61 +42,17 @@ const CategoryListingScreen = ({
     isLoading: loadingProducts,
   } = useListings({
     selectedSuperCategoryName: selectedSuperCategory?.categoryName || null,
-    selectedCategoryName: selectedCategory?.displayName || null,
     selectedSubcategoryId: selectedSubcategory?.id || null,
   });
 
 
-  useEffect(() => {
-    if (superCategories.length > 0 && !selectedSuperCategory) {
-      const fruitsAndVegetables = superCategories.find(
-        sc => sc.categoryName === 'Fruits & Vegetables'
-      );
-      setSelectedSuperCategory(fruitsAndVegetables || superCategories[0]);
-    }
-  }, [superCategories, selectedSuperCategory, setSelectedSuperCategory]);
-
-  useEffect(() => {
-    if (categories.length > 0) {
-      const currentSelectedCategory =
-        useCategoryStore.getState().selectedCategory;
-      const firstCategory = categories[0];
-      if (
-        !currentSelectedCategory ||
-        !categories.some(
-          cat => cat.categoryId === currentSelectedCategory.categoryId,
-        )
-      ) {
-        setSelectedCategory(firstCategory);
-      }
-    } else {
-      const currentSelectedCategory =
-        useCategoryStore.getState().selectedCategory;
-      if (currentSelectedCategory) {
-        setSelectedCategory(null);
-      }
-    }
-  }, [categories, selectedSuperCategory?.categoryId, setSelectedCategory]);
-
-  useEffect(() => {
-    if (subcategories.length > 0) {
-      const currentSelectedSubcategory =
-        useCategoryStore.getState().selectedSubcategory;
-      const firstSubcategory = subcategories[0];
-      if (
-        !currentSelectedSubcategory ||
-        !subcategories.some(sub => sub.id === currentSelectedSubcategory.id)
-      ) {
-        setSelectedSubcategory(firstSubcategory);
-      }
-    } else {
-      const currentSelectedSubcategory =
-        useCategoryStore.getState().selectedSubcategory;
-      if (currentSelectedSubcategory) {
-        setSelectedSubcategory(null);
-      }
-    }
-  }, [subcategories, selectedCategory?.categoryId, setSelectedSubcategory]);
+  useCategoryInitialization({
+    superCategories,
+    categories,
+    subcategories,
+    selectedSuperCategory,
+    selectedCategory,
+  });
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -102,6 +60,7 @@ const CategoryListingScreen = ({
         <Header
           selectedSuperCategory={selectedSuperCategory ?? undefined}
           onModalOpen={() => setIsModalOpen(true)}
+          onSearchPress={onNavigateToSearch}
         />
 
         {!loadingCategories && categories.length > 0 && (
