@@ -41,7 +41,7 @@ const CategoryListingScreen = ({
     products,
     isLoading: loadingProducts,
   } = useListings({
-    selectedSuperCategoryName: selectedSuperCategory?.categoryName || null,
+    selectedCategoryId: selectedCategory?.categoryId || null,
     selectedSubcategoryId: selectedSubcategory?.id || null,
   });
 

@@ -2,20 +2,20 @@ import { useEffect } from 'react';
 import { useListingStore } from '../store/useListingStore';
 
 interface UseListingsParams {
-  selectedSuperCategoryName: string | null;
+  selectedCategoryId: string | null;
   selectedSubcategoryId: string | null;
 }
 
 export const useListings = ({
-  selectedSuperCategoryName,
+  selectedCategoryId,
   selectedSubcategoryId,
 }: UseListingsParams) => {
   const isLoading = useListingStore((state) => state.isLoading);
   const error = useListingStore((state) => state.error);
   const isInitialized = useListingStore((state) => state.isInitialized);
   const initializeProducts = useListingStore((state) => state.initializeProducts);
-  const getProductsBySubcategory = useListingStore((state) => state.getProductsBySubcategory);
-  const getSubcategoriesForSuperCategory = useListingStore((state) => state.getSubcategoriesForSuperCategory);
+  const getProductsByCategory = useListingStore((state) => state.getProductsByCategory);
+  const getSubcategoriesForCategory = useListingStore((state) => state.getSubcategoriesForCategory);
 
   // Initialize products on mount
   useEffect(() => {
@@ -24,8 +24,8 @@ export const useListings = ({
     }
   }, [isInitialized, initializeProducts]);
 
-  const subcategories = getSubcategoriesForSuperCategory(selectedSuperCategoryName);
-  const products = getProductsBySubcategory(selectedSuperCategoryName, selectedSubcategoryId);
+  const subcategories = getSubcategoriesForCategory(selectedCategoryId);
+  const products = getProductsByCategory(selectedCategoryId, selectedSubcategoryId);
 
   return {
     subcategories,
