@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useCategoryStore } from '../store/useCategoryStore';
@@ -12,15 +13,24 @@ import { SubcategoryPills } from '../components/SubCategoryPills';
 import { ProductGrid } from '../components/ProductGrid';
 import { SuperCategoryModal } from '../components/SuperCategoryModal';
 import { CartBar } from '../components/CartBar';
+import { ListingNavigationParams } from '../types';
 import { styles } from './CategoryListingScreen.styles';
+
+interface CategoryListingScreenProps {
+  onNavigateToCart: () => void;
+  onNavigateToSearch: () => void;
+  onNavigateBack?: () => void;
+  initialParams?: ListingNavigationParams;
+}
 
 const CategoryListingScreen = ({
   onNavigateToCart,
   onNavigateToSearch,
-}: {
-  onNavigateToCart: () => void;
-  onNavigateToSearch: () => void;
-}) => {
+  onNavigateBack,
+  initialParams,
+}: CategoryListingScreenProps) => {
+  const hasAppliedParams = useRef(false);
+
   const {
     selectedSuperCategory,
     selectedCategory,
@@ -32,22 +42,56 @@ const CategoryListingScreen = ({
     setIsModalOpen,
   } = useCategoryStore();
 
-  const { superCategories, isLoading: loadingSuperCategories } =
-    useSuperCategories();
+  const { superCategories } = useSuperCategories();
   const { categories, isLoading: loadingCategories } = useCategories(
     selectedSuperCategory,
   );
 
-  const {
-    subcategories,
-    isLoading: loadingCategoryProducts,
-  } = useCategoryListings({
-    categoryId: selectedCategory?.categoryId || null,
-  });
+  const { subcategories, isLoading: loadingCategoryProducts } =
+    useCategoryListings({
+      categoryId: selectedCategory?.categoryId || null,
+    });
 
   const { products } = useSubcategoryListings({
+    categoryId: selectedCategory?.categoryId || null,
     subcategoryId: selectedSubcategory?.id || null,
   });
+
+  useEffect(() => {
+    if (hasAppliedParams.current || superCategories.length === 0) {
+      return;
+    }
+
+    if (initialParams?.superCategoryId) {
+      const superCategory = superCategories.find(
+        sc => sc.categoryId === initialParams.superCategoryId,
+      );
+      if (superCategory) {
+        setSelectedSuperCategory(superCategory);
+        hasAppliedParams.current = true;
+      }
+    } else if (initialParams?.categoryId && categories.length > 0) {
+      const category = categories.find(
+        c => c.categoryId === initialParams.categoryId,
+      );
+      if (category) {
+        setSelectedCategory(category);
+        hasAppliedParams.current = true;
+      }
+    }
+  }, [
+    superCategories,
+    categories,
+    initialParams,
+    setSelectedSuperCategory,
+    setSelectedCategory,
+  ]);
+
+  useEffect(() => {
+    return () => {
+      hasAppliedParams.current = false;
+    };
+  }, []);
 
   useCategoryInitialization({
     superCategories,
@@ -64,6 +108,7 @@ const CategoryListingScreen = ({
           selectedSuperCategory={selectedSuperCategory ?? undefined}
           onModalOpen={() => setIsModalOpen(true)}
           onSearchPress={onNavigateToSearch}
+          onBack={onNavigateBack}
         />
 
         {!loadingCategories && categories.length > 0 && (
@@ -81,7 +126,10 @@ const CategoryListingScreen = ({
         />
 
         <View style={styles.container}>
-          <ProductGrid products={products} isLoading={loadingCategoryProducts} />
+          <ProductGrid
+            products={products}
+            isLoading={loadingCategoryProducts}
+          />
         </View>
 
         <SuperCategoryModal

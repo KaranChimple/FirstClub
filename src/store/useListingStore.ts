@@ -13,6 +13,7 @@ interface ListingState {
     getSubcategoriesForCategory: (categoryId: string | null) => Subcategory[];
     getProductsForSubcategory: (subcategoryId: string | null) => ProductListing[];
     setCategoryProducts: (products: ProductListing[]) => void;
+    clearCategoryProducts: () => void;
     searchProducts: (query: string) => ProductListing[];
 }
 
@@ -112,6 +113,10 @@ export const useListingStore = create<ListingState>((set, get) => ({
 
     setCategoryProducts: (products) => {
         set({ categoryProducts: products });
+    },
+
+    clearCategoryProducts: () => {
+        set({ categoryProducts: [] });
     },
 
     getProductsForCategory: (categoryId) => {

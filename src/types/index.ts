@@ -115,6 +115,7 @@ export interface CategoryState {
     toggleModal: () => void;
     openModal: () => void;
     closeModal: () => void;
+    resetSelections: () => void;
 }
 
 
@@ -131,4 +132,9 @@ export interface ListingComponentData {
 
 export interface ProductListingComponentData {
     productListings: ProductListing[];
+}
+
+export interface ListingNavigationParams {
+    superCategoryId?: string;
+    categoryId?: string;
 }

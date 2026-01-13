@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useCategoryStore } from '../store/useCategoryStore';
 import { SuperCategory, Category, Subcategory } from '../types';
+import { DEFAULT_SUPER_CATEGORY } from '../constants';
 
 interface UseCategoryInitializationProps {
     superCategories: SuperCategory[];
@@ -25,10 +26,10 @@ export const useCategoryInitialization = ({
 
     useEffect(() => {
         if (superCategories.length > 0 && !selectedSuperCategory) {
-            const fruitsAndVegetables = superCategories.find(
-                sc => sc.categoryName === 'Fruits & Vegetables'
+            const defaultCategory = superCategories.find(
+                sc => sc.categoryName === DEFAULT_SUPER_CATEGORY
             );
-            setSelectedSuperCategory(fruitsAndVegetables || superCategories[0]);
+            setSelectedSuperCategory(defaultCategory || superCategories[0]);
         }
     }, [superCategories, selectedSuperCategory, setSelectedSuperCategory]);
 

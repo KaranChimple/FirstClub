@@ -34,4 +34,13 @@ export const useCategoryStore = create<CategoryState>((set) => ({
 
     openModal: () => set({ isModalOpen: true }),
     closeModal: () => set({ isModalOpen: false }),
+
+    resetSelections: () =>
+        set({
+            selectedSuperCategory: null,
+            selectedCategory: null,
+            selectedSubcategory: null,
+            isModalOpen: false,
+        }),
 }));
+
