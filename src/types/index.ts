@@ -90,12 +90,24 @@ export interface CartItem {
 }
 
 
+export interface CartState {
+    cart: CartItem[];
+    addToCart: (product: ProductListing) => void;
+    removeFromCart: (productId: string) => void;
+    updateQuantity: (productId: string, quantity: number) => void;
+    clearCart: () => void;
+    getCartTotal: () => number;
+    getCartSavings: () => number;
+    getCartItemCount: () => number;
+    getItemQuantity: (productId: string) => number;
+}
+
+
 export interface CategoryState {
     selectedSuperCategory: SuperCategory | null;
     selectedCategory: Category | null;
     selectedSubcategory: Subcategory | null;
     isModalOpen: boolean;
-    cart: CartItem[];
     setSelectedSuperCategory: (category: SuperCategory | null) => void;
     setSelectedCategory: (category: Category | null) => void;
     setSelectedSubcategory: (subcategory: Subcategory | null) => void;
@@ -103,12 +115,6 @@ export interface CategoryState {
     toggleModal: () => void;
     openModal: () => void;
     closeModal: () => void;
-    addToCart: (product: ProductListing) => void;
-    removeFromCart: (productId: string) => void;
-    updateQuantity: (productId: string, quantity: number) => void;
-    getCartTotal: () => number;
-    getCartSavings: () => number;
-    getCartItemCount: () => number;
 }
 
 

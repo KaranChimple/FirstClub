@@ -1,46 +1,33 @@
-import { useState, useMemo } from 'react';
-import { ProductListing } from '../types';
-import listingData from '../data/listing.json';
+import { useState, useEffect, useMemo } from 'react';
+import { useListingStore } from '../store/useListingStore';
 
 export const useSearch = () => {
     const [searchQuery, setSearchQuery] = useState('');
+    const [debouncedQuery, setDebouncedQuery] = useState('');
 
-    const allProducts = useMemo(() => {
-        const componentMap = listingData.body?.componentMap;
-        if (!componentMap) {
-            return [];
+    const isInitialized = useListingStore((state) => state.isInitialized);
+    const initializeProducts = useListingStore((state) => state.initializeProducts);
+    const searchProducts = useListingStore((state) => state.searchProducts);
+
+    // Initialize products on mount
+    useEffect(() => {
+        if (!isInitialized) {
+            initializeProducts();
         }
+    }, [isInitialized, initializeProducts]);
 
-        const products: ProductListing[] = [];
-        Object.values(componentMap).forEach((component: unknown) => {
-            const comp = component as {
-                name?: string;
-                componentData?: { productListings?: ProductListing[] };
-            };
-            if (
-                comp.name === 'ProductListingComponent' &&
-                comp.componentData?.productListings
-            ) {
-                products.push(...comp.componentData.productListings);
-            }
-        });
-        return products;
-    }, []);
+    // Debounce search query
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setDebouncedQuery(searchQuery);
+        }, 300);
+
+        return () => clearTimeout(timer);
+    }, [searchQuery]);
 
     const filteredProducts = useMemo(() => {
-        if (!searchQuery.trim()) {
-            return [];
-        }
-
-        const query = searchQuery.toLowerCase();
-        return allProducts.filter(
-            (product) =>
-                product.name.toLowerCase().includes(query) ||
-                product.displayName.toLowerCase().includes(query) ||
-                product.subcategory?.name.toLowerCase().includes(query) ||
-                product.category?.name.toLowerCase().includes(query)
-        );
-    }, [searchQuery, allProducts]);
+        return searchProducts(debouncedQuery);
+    }, [debouncedQuery, searchProducts]);
 
     const clearSearch = () => {
         setSearchQuery('');
