@@ -3,7 +3,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useCategoryStore } from '../store/useCategoryStore';
 import { useSuperCategories } from '../hooks/useSuperCategories';
 import { useCategories } from '../hooks/useCategories';
-import { useListings } from '../hooks/useListings';
+import { useCategoryListings } from '../hooks/useCategoryListings';
+import { useSubcategoryListings } from '../hooks/useSubcategoryListings';
 import { useCategoryInitialization } from '../hooks/useCategoryInitialization';
 import { Header } from '../components/Header';
 import { CategoryTabs } from '../components/CategoryTabs';
@@ -36,15 +37,17 @@ const CategoryListingScreen = ({
   const { categories, isLoading: loadingCategories } = useCategories(
     selectedSuperCategory,
   );
+
   const {
     subcategories,
-    products,
-    isLoading: loadingProducts,
-  } = useListings({
-    selectedCategoryId: selectedCategory?.categoryId || null,
-    selectedSubcategoryId: selectedSubcategory?.id || null,
+    isLoading: loadingCategoryProducts,
+  } = useCategoryListings({
+    categoryId: selectedCategory?.categoryId || null,
   });
 
+  const { products } = useSubcategoryListings({
+    subcategoryId: selectedSubcategory?.id || null,
+  });
 
   useCategoryInitialization({
     superCategories,
@@ -78,7 +81,7 @@ const CategoryListingScreen = ({
         />
 
         <View style={styles.container}>
-          <ProductGrid products={products} isLoading={loadingProducts} />
+          <ProductGrid products={products} isLoading={loadingCategoryProducts} />
         </View>
 
         <SuperCategoryModal

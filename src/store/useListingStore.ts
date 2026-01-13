@@ -4,12 +4,15 @@ import listingData from '../data/listing.json';
 
 interface ListingState {
     allProducts: ProductListing[];
+    categoryProducts: ProductListing[];
     isLoading: boolean;
     error: string | null;
     isInitialized: boolean;
     initializeProducts: () => void;
-    getProductsByCategory: (categoryId: string | null, subcategoryId: string | null) => ProductListing[];
+    getProductsForCategory: (categoryId: string | null) => ProductListing[];
     getSubcategoriesForCategory: (categoryId: string | null) => Subcategory[];
+    getProductsForSubcategory: (subcategoryId: string | null) => ProductListing[];
+    setCategoryProducts: (products: ProductListing[]) => void;
     searchProducts: (query: string) => ProductListing[];
 }
 
@@ -79,6 +82,7 @@ const getSubcategoryNameById = (subcategoryId: string): string | null => {
 
 export const useListingStore = create<ListingState>((set, get) => ({
     allProducts: [],
+    categoryProducts: [],
     isLoading: false,
     error: null,
     isInitialized: false,
@@ -106,29 +110,23 @@ export const useListingStore = create<ListingState>((set, get) => ({
         }
     },
 
-    getProductsByCategory: (categoryId, subcategoryId) => {
-        const state = get();
-        let products = state.allProducts;
+    setCategoryProducts: (products) => {
+        set({ categoryProducts: products });
+    },
 
-        if (categoryId) {
-            const listingCategoryId = getListingCategoryId();
-            if (listingCategoryId && categoryId !== listingCategoryId) {
-                return [];
-            }
-        } else {
+    getProductsForCategory: (categoryId) => {
+        const state = get();
+
+        if (!categoryId) {
             return [];
         }
 
-        if (subcategoryId) {
-            const subcategoryName = getSubcategoryNameById(subcategoryId);
-            if (subcategoryName) {
-                products = products.filter(
-                    (product) => product.subcategory?.name === subcategoryName
-                );
-            }
+        const listingCategoryId = getListingCategoryId();
+        if (listingCategoryId && categoryId !== listingCategoryId) {
+            return [];
         }
 
-        return products.sort((a, b) => a.productRank - b.productRank);
+        return state.allProducts.sort((a, b) => a.productRank - b.productRank);
     },
 
     getSubcategoriesForCategory: (categoryId) => {
@@ -142,6 +140,23 @@ export const useListingStore = create<ListingState>((set, get) => ({
         }
 
         return getSubcategoriesFromNavigation();
+    },
+
+    getProductsForSubcategory: (subcategoryId) => {
+        const state = get();
+
+        if (!subcategoryId) {
+            return state.categoryProducts;
+        }
+
+        const subcategoryName = getSubcategoryNameById(subcategoryId);
+        if (!subcategoryName) {
+            return state.categoryProducts;
+        }
+
+        return state.categoryProducts.filter(
+            (product) => product.subcategory?.name === subcategoryName
+        );
     },
 
     searchProducts: (query) => {
