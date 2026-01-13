@@ -32,6 +32,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     onNavigateToListing({ categoryId: category.categoryId });
   };
 
+  const getValidImageUrl = (url: string) => {
+    if (!url) return '';
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+      return url;
+    }
+    return `https://${url.startsWith('//') ? url.substring(2) : url}`;
+  };
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
@@ -53,7 +61,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 activeOpacity={0.7}
               >
                 <Image
-                  source={{ uri: superCategory.displayAssetUrl }}
+                  source={{ uri: getValidImageUrl(superCategory.displayAssetUrl) }}
                   style={styles.categoryImage}
                   resizeMode="contain"
                 />
@@ -79,7 +87,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   activeOpacity={0.7}
                 >
                   <Image
-                    source={{ uri: category.displayAssetUrl }}
+                    source={{ uri: getValidImageUrl(category.displayAssetUrl) }}
                     style={styles.categoryImage}
                     resizeMode="contain"
                   />
