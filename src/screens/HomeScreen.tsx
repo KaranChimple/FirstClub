@@ -79,7 +79,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               Quick Access - {quickAccessSuperCategory.categoryName}
             </Text>
             <View style={styles.bannerGrid}>
-              {categories.slice(0, 6).map(category => (
+              {categories.map(category => (
                 <TouchableOpacity
                   key={category.categoryId}
                   style={[styles.bannerButton, styles.categoryBanner]}
